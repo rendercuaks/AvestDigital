@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVEST — Digital Asset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================================
+       CSS VARIABLES
+    ================================================================ */
+    :root { --t: 0.3s ease; }
+
+    [data-theme="dark"] {
+      --bg:             #0D0514;
+      --bg-card:        rgba(255,255,255,.042);
+      --bg-glass:       rgba(255,255,255,.055);
+      --bg-input:       rgba(255,255,255,.048);
+      --bg-tag:         rgba(176,110,255,.13);
+      --bg-filter:      rgba(255,255,255,.038);
+      --bg-factive:     rgba(138,43,226,.20);
+      --bg-empty:       rgba(255,255,255,.024);
+      --bg-nav:         rgba(13,5,20,.72);
+      --bg-modal:       rgba(10,3,18,.88);
+      --bg-modal-card:  rgba(30,12,55,.92);
+      --border:         rgba(255,255,255,.075);
+      --border-act:     rgba(138,43,226,.55);
+      --border-input:   rgba(255,255,255,.10);
+      --border-modal:   rgba(138,43,226,.28);
+      --text-1:         #EDE8F5;
+      --text-2:         #A89DC0;
+      --text-3:         #5A5070;
+      --accent:         #8A2BE2;
+      --accent-lt:      #B06EFF;
+      --accent-dim:     rgba(138,43,226,.28);
+      --accent-glow:    rgba(138,43,226,.14);
+      --tag-color:      #C89FFF;
+      --shadow-card:    0 6px 32px rgba(0,0,0,.48);
+      --shadow-hover:   0 18px 52px rgba(138,43,226,.22);
+      --shadow-modal:   0 28px 80px rgba(0,0,0,.70);
+      --orb-a:          #3A0065;
+      --orb-b:          #110028;
+      --orb-c:          #520092;
+      --spec-bg:        rgba(255,255,255,.032);
+      --filter-c:       #7A6E96;
+      --filter-act-c:   #C89FFF;
+      /* Static glow values for hero title */
+      --title-shadow:
+        0 0  8px rgba(176,110,255,.13),
+        0 0 24px rgba(138, 43,226,.07),
+        0 0 52px rgba(138, 43,226,.03);
+      --title-drop: drop-shadow(0 0 10px rgba(138,43,226,.15));
+    }
+
+    [data-theme="light"] {
+      --bg:             #FDFBF7;
+      --bg-card:        rgba(255,255,255,.80);
+      --bg-glass:       rgba(255,255,255,.88);
+      --bg-input:       rgba(255,255,255,.85);
+      --bg-tag:         rgba(107,47,170,.08);
+      --bg-filter:      rgba(107,47,170,.055);
+      --bg-factive:     rgba(107,47,170,.13);
+      --bg-empty:       rgba(107,47,170,.034);
+      --bg-nav:         rgba(253,251,247,.85);
+      --bg-modal:       rgba(240,232,255,.55);
+      --bg-modal-card:  rgba(255,252,255,.96);
+      --border:         rgba(107,47,170,.11);
+      --border-act:     rgba(107,47,170,.46);
+      --border-input:   rgba(107,47,170,.17);
+      --border-modal:   rgba(107,47,170,.22);
+      --text-1:         #1C1230;
+      --text-2:         #4A3D6A;
+      --text-3:         #9080B0;
+      --accent:         #6B2FAA;
+      --accent-lt:      #8B52C8;
+      --accent-dim:     rgba(107,47,170,.18);
+      --accent-glow:    rgba(107,47,170,.09);
+      --tag-color:      #6B2FAA;
+      --shadow-card:    0 4px 24px rgba(80,40,130,.09);
+      --shadow-hover:   0 14px 44px rgba(107,47,170,.18);
+      --shadow-modal:   0 24px 64px rgba(80,40,130,.24);
+      --orb-a:          #EAD4FF;
+      --orb-b:          #F4EAFF;
+      --orb-c:          #DFCBFA;
+      --spec-bg:        rgba(107,47,170,.042);
+      --filter-c:       #6B2FAA;
+      --filter-act-c:   #3E1A74;
+      /* Light mode: no glow (bright background) */
+      --title-shadow:   none;
+      --title-drop:     none;
+    }
+
+    /* ================================================================
+       RESET
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: .01em;
+      background-color: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--t), color var(--t);
+    }
+
+    a           { text-decoration: none; color: inherit; }
+    ul          { list-style: none; }
+    button      { font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; border: none; background: none; }
+    input,
+    textarea    { font-family: 'Plus Jakarta Sans', sans-serif; border: none; outline: none; }
+
+    /* ================================================================
+       BACKGROUND ORBS
+    ================================================================ */
+    .bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(120px);
+      transition: background var(--t), opacity var(--t);
+    }
+    [data-theme="dark"]  .orb { opacity: .46; }
+    [data-theme="light"] .orb { opacity: .32; }
+
+    .orb-a { width:680px; height:680px; background:var(--orb-a); top:-220px; left:-180px; animation:driftA 22s ease-in-out infinite alternate; }
+    .orb-b { width:560px; height:560px; background:var(--orb-b); bottom:5%; right:-150px; animation:driftB 28s ease-in-out infinite alternate; }
+    .orb-c { width:420px; height:420px; background:var(--orb-c); top:42%; left:48%; animation:driftC 19s ease-in-out infinite alternate; }
+
+    @keyframes driftA { from{transform:translate(0,0) scale(1)} to{transform:translate(80px,100px) scale(1.12)} }
+    @keyframes driftB { from{transform:translate(0,0) scale(1)} to{transform:translate(-90px,-70px) scale(1.10)} }
+    @keyframes driftC { from{transform:translate(0,0) scale(1)} to{transform:translate(65px,-90px) scale(.87)} }
+
+    /* ================================================================
+       PAGE WRAPPER
+    ================================================================ */
+    .page { position: relative; z-index: 1; }
+
+    /* ================================================================
+       NAVBAR
+    ================================================================ */
+    .navbar {
+      position: sticky; top: 0; z-index: 300; width: 100%;
+      background: var(--bg-nav);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--t), border-color var(--t);
+    }
+    .nav-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 36px;
+      height: 66px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 1.38rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-1); flex-shrink: 0; display: flex; align-items: center;
+      gap: 10px; transition: color var(--t);
+    }
+    .logo-pip {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-lt); box-shadow: 0 0 14px var(--accent-dim);
+      flex-shrink: 0; transition: background var(--t), box-shadow var(--t);
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--text-2); position: relative; transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1.5px; background: var(--accent-lt); transition: width .22s ease;
+    }
+    .nav-links a:hover           { color: var(--text-1); }
+    .nav-links a:hover::after    { width: 100%; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-pill {
+      display: flex; align-items: center; gap: 6px; padding: 6px 14px;
+      background: var(--bg-filter); border: 1px solid var(--border); border-radius: 100px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .72rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); cursor: pointer;
+      transition: background var(--t), border-color var(--t), color var(--t), box-shadow .2s;
+    }
+    .nav-pill:hover { color: var(--text-1); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .pill-pip {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-lt); flex-shrink: 0; transition: background var(--t);
+    }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    .hero {
+      max-width: 1300px; margin: 0 auto; padding: 100px 36px 90px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 64px; min-height: calc(100vh - 66px);
+    }
+    .hero-copy { max-width: 580px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .70rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent-lt); margin-bottom: 24px; padding: 5px 14px;
+      background: var(--bg-tag); border: 1px solid var(--border); border-radius: 100px;
+      transition: color var(--t), background var(--t), border-color var(--t);
+    }
+    .eyebrow-pip {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-lt); animation: pipPulse 2.4s ease-in-out infinite; flex-shrink: 0;
+    }
+    @keyframes pipPulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%     { opacity: .28; transform: scale(.58); }
+    }
+
+    /* ================================================================
+       HERO TITLE — 100% STATIC, premium typography + subtle glow
+    ================================================================ */
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.55rem, 5.2vw, 4.0rem);
+      font-weight: 800;
+      line-height: 1.10;
+      letter-spacing: 0em;
+      color: var(--text-1);
+      margin-bottom: 20px;
+      transition: color var(--t);
+    }
+
+    /* Line 1 — plain text with static soft glow */
+    .hero-title .tl1 {
+      display: block;
+      text-shadow: var(--title-shadow);
+    }
+
+    /* Line 2 — gradient fill with static drop-shadow */
+    .hero-title .tl2 {
+      display: block;
+      font-style: normal;
+      background: linear-gradient(130deg, var(--accent-lt) 5%, var(--accent) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: var(--title-drop);
+    }
+
+    /* ================================================================
+       REST OF HERO
+    ================================================================ */
+    .hero-desc {
+      font-size: .975rem; font-weight: 400; line-height: 1.80; letter-spacing: .012em;
+      color: var(--text-2); margin-bottom: 40px; max-width: 490px; transition: color var(--t);
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #fff; border-radius: 12px; padding: 13px 30px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .875rem; font-weight: 700;
+      letter-spacing: .04em; box-shadow: 0 4px 30px var(--accent-dim);
+      transition: background .22s, box-shadow .22s, transform .22s;
+    }
+    .hero-cta:hover {
+      background: var(--accent-lt); box-shadow: 0 8px 48px var(--accent-dim); transform: translateY(-2px);
+    }
+    .cta-arrow {
+      width: 20px; height: 20px; border: 1.5px solid rgba(255,255,255,.40); border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .78rem; transition: transform .2s;
+    }
+    .hero-cta:hover .cta-arrow { transform: translateX(3px); }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-frame {
+      width: 100%; max-width: 470px; aspect-ratio: 4/3; border-radius: 22px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card); display: flex; align-items: center;
+      justify-content: center; overflow: hidden;
+      transition: background var(--t), border-color var(--t), box-shadow var(--t);
+    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .frame-ph { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .frame-ph-box {
+      width: 52px; height: 52px; border: 1.5px dashed var(--border); border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; transition: border-color var(--t);
+    }
+    .frame-ph-box svg {
+      width: 26px; height: 26px; stroke: var(--text-3); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--t);
+    }
+    .frame-ph-lbl {
+      font-size: .70rem; font-weight: 600; letter-spacing: .10em; text-transform: uppercase;
+      color: var(--text-3); transition: color var(--t);
+    }
+
+    /* ================================================================
+       DIVIDER
+    ================================================================ */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--border) 25%, var(--border) 75%, transparent 100%);
+      max-width: 1300px; margin: 0 auto; transition: background var(--t);
+    }
+
+    /* ================================================================
+       CATALOG
+    ================================================================ */
+    .catalog {
+      max-width: 1300px; margin: 0 auto; padding: 72px 36px 104px; scroll-margin-top: 76px;
+    }
+    .section-label {
+      font-size: .70rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent-lt); margin-bottom: 6px; transition: color var(--t);
+    }
+    .section-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.55rem, 3vw, 2.28rem);
+      font-weight: 800; line-height: 1.15; letter-spacing: .01em; color: var(--text-1);
+      transition: color var(--t);
+    }
+    .catalog-toprow {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .catalog-count {
+      font-size: .78rem; font-weight: 500; color: var(--text-3);
+      padding: 4px 13px; border: 1px solid var(--border); border-radius: 100px;
+      white-space: nowrap; transition: color var(--t), border-color var(--t);
+    }
+    .catalog-controls { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .search-wrap { position: relative; max-width: 400px; }
+    .search-ico {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; pointer-events: none;
+    }
+    .search-ico svg {
+      width: 100%; height: 100%; stroke: var(--text-3); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--t);
+    }
+    .search-input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-input);
+      border-radius: 10px; padding: 10px 15px 10px 38px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .855rem;
+      font-weight: 400; line-height: 1.5; color: var(--text-1);
+      transition: border-color .22s, background var(--t), color var(--t), box-shadow .22s;
+    }
+    .search-input::placeholder { color: var(--text-3); }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 7px 18px; background: var(--bg-filter); border: 1px solid var(--border);
+      border-radius: 100px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .78rem; font-weight: 600; letter-spacing: .03em;
+      color: var(--filter-c); cursor: pointer; white-space: nowrap;
+      transition: background .22s, border-color .22s, color .22s;
+    }
+    .filter-btn:hover  { background: var(--bg-factive); border-color: var(--accent); color: var(--filter-act-c); }
+    .filter-btn.active { background: var(--bg-factive); border-color: var(--accent); color: var(--filter-act-c); }
+
+    /* ================================================================
+       PRODUCT GRID & CARD  —  Google Play Store layout
+    ================================================================ */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px; margin-top: 28px;
+    }
+
+    /* ── Card shell ── */
+    .product-card {
+      background: var(--bg-card); backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border); border-radius: 20px;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-card);
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .42s ease, transform .42s ease, background var(--t),
+                  border-color .24s, box-shadow .24s;
+    }
+    .product-card.visible { opacity: 1; transform: translateY(0); }
+    .product-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: 20px;
+      background: linear-gradient(140deg, var(--accent-glow), transparent 55%);
+      opacity: 0; pointer-events: none; transition: opacity .26s; z-index: 0;
+    }
+    .product-card:hover { transform: translateY(-6px) !important; border-color: var(--border-act); box-shadow: var(--shadow-hover); }
+    .product-card:hover::after { opacity: 1; }
+
+    /* ── SECTION 1: Play Store Header (logo + title + category) ── */
+    .card-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 18px 14px;
+      cursor: pointer;
+      position: relative; z-index: 1;
+    }
+
+    /* App logo — 60×60 square */
+    .card-logo {
+      width: 60px; height: 60px; flex-shrink: 0;
+      border-radius: 14px; object-fit: cover; display: block;
+      border: 1px solid var(--border); background: var(--bg-filter);
+      transition: border-color var(--t), background var(--t);
+    }
+
+    /* Logo placeholder when no image supplied */
+    .card-logo-ph {
+      width: 60px; height: 60px; flex-shrink: 0;
+      border-radius: 14px;
+      border: 1px dashed var(--border); background: var(--bg-filter);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--t), background var(--t);
+    }
+    .card-logo-ph svg {
+      width: 24px; height: 24px; stroke: var(--text-3); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--t);
+    }
+
+    /* Title + category stack */
+    .card-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .97rem; font-weight: 800; line-height: 1.25; letter-spacing: .005em;
+      color: var(--text-1);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      transition: color var(--t);
+    }
+    .card-cat {
+      display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--tag-color); background: var(--bg-tag);
+      border-radius: 6px; padding: 2px 8px; align-self: flex-start;
+      transition: color var(--t), background var(--t);
+    }
+
+    /* ── SECTION 2: Media area (video only; hidden when p.video is absent) ── */
+    .card-media {
+      position: relative; z-index: 1;
+      margin: 0 14px;
+      border-radius: 10px; overflow: hidden;
+      background: var(--bg-filter);
+    }
+    .card-media video {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover; display: block;
+    }
+
+    /* Video badge */
+    .vid-badge {
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px 3px 6px; border-radius: 100px;
+      background: rgba(10,3,22,.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(176,110,255,.30);
+      pointer-events: none; opacity: 0; transition: opacity .28s ease;
+    }
+    .product-card.visible .vid-badge { opacity: 1; }
+    .vid-badge svg { width: 10px; height: 10px; fill: #C89FFF; flex-shrink: 0; }
+    .vid-badge-lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .58rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase; color: #C89FFF; line-height: 1;
+    }
+    [data-theme="light"] .vid-badge { background: rgba(255,255,255,.84); border-color: rgba(107,47,170,.22); }
+    [data-theme="light"] .vid-badge svg  { fill: var(--accent); }
+    [data-theme="light"] .vid-badge-lbl  { color: var(--accent); }
+
+    /* ── SECTION 3: Body — desc, specs, footer ── */
+    .card-body {
+      padding: 14px 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      flex: 1; position: relative; z-index: 1;
+    }
+    .card-desc {
+      font-size: .845rem; font-weight: 400; line-height: 1.75; letter-spacing: .012em;
+      color: var(--text-2); transition: color var(--t);
+    }
+    .card-specs {
+      display: flex; flex-direction: column; gap: 5px;
+      background: var(--spec-bg); border-radius: 10px; padding: 10px 13px;
+      transition: background var(--t);
+    }
+    .spec-row { display: flex; align-items: center; gap: 8px; }
+    .spec-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent-lt); flex-shrink: 0; transition: background var(--t);
+    }
+    .spec-text {
+      font-size: .79rem; font-weight: 400; line-height: 1.52; letter-spacing: .01em;
+      color: var(--text-2); transition: color var(--t);
+    }
+    .card-divider {
+      height: 1px; background: var(--border); transition: background var(--t);
+    }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-price {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.13rem; font-weight: 800;
+      line-height: 1; letter-spacing: .01em; color: var(--text-1); transition: color var(--t);
+    }
+    .btn-order {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent); color: #fff; border-radius: 9px; padding: 9px 17px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .79rem; font-weight: 700;
+      letter-spacing: .04em; cursor: pointer; box-shadow: 0 2px 14px var(--accent-glow);
+      transition: background .22s, box-shadow .22s, transform .18s; white-space: nowrap;
+    }
+    .btn-order:hover { background: var(--accent-lt); box-shadow: 0 4px 28px var(--accent-dim); transform: scale(1.04); }
+
+    /* ================================================================
+       EMPTY STATE
+    ================================================================ */
+    .empty-state {
+      grid-column: 1/-1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 72px 24px;
+      background: var(--bg-empty); border: 1px dashed var(--border); border-radius: 20px;
+      gap: 14px; text-align: center; transition: background var(--t), border-color var(--t);
+    }
+    .empty-ico {
+      width: 50px; height: 50px; border: 1.5px dashed var(--border); border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; transition: border-color var(--t);
+    }
+    .empty-ico svg {
+      width: 24px; height: 24px; stroke: var(--text-3); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--t);
+    }
+    .empty-text {
+      font-size: .89rem; font-weight: 400; line-height: 1.70; letter-spacing: .01em;
+      color: var(--text-3); max-width: 310px; transition: color var(--t);
+    }
+
+    /* ================================================================
+       MODAL
+    ================================================================ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 500; background: var(--bg-modal);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity .30s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: all; }
+    .modal-card {
+      background: var(--bg-modal-card); backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px); border: 1px solid var(--border-modal);
+      border-radius: 22px; padding: 40px 40px 36px; max-width: 460px; width: 100%;
+      box-shadow: var(--shadow-modal); transform: translateY(22px) scale(.97);
+      transition: transform .32s cubic-bezier(.16,1,.3,1), opacity .30s ease;
+      opacity: 0; position: relative;
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); opacity: 1; }
+    .modal-close-btn {
+      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+      border-radius: 8px; background: var(--bg-filter); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .modal-close-btn:hover { background: var(--bg-card); border-color: var(--border-act); }
+    .modal-close-btn svg { width: 15px; height: 15px; stroke: var(--text-2); fill: none; stroke-width: 2; stroke-linecap: round; }
+    .modal-label {
+      font-size: .69rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+      color: var(--accent-lt); margin-bottom: 10px; transition: color var(--t);
+    }
+    .modal-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.38rem; font-weight: 800;
+      line-height: 1.20; letter-spacing: .005em; color: var(--text-1); margin-bottom: 22px;
+      transition: color var(--t);
+    }
+    .modal-product-box {
+      background: var(--spec-bg); border: 1px solid var(--border); border-radius: 13px;
+      padding: 16px 18px; margin-bottom: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background var(--t), border-color var(--t);
+    }
+    .modal-product-name {
+      font-size: .92rem; font-weight: 700; line-height: 1.4; letter-spacing: .01em;
+      color: var(--text-1); transition: color var(--t);
+    }
+    .modal-product-price {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 800;
+      line-height: 1; letter-spacing: .01em; color: var(--accent-lt);
+      white-space: nowrap; flex-shrink: 0; transition: color var(--t);
+    }
+    .modal-note {
+      font-size: .83rem; font-weight: 400; line-height: 1.72; letter-spacing: .01em;
+      color: var(--text-2); margin-bottom: 28px; transition: color var(--t);
+    }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-modal-primary {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff; border-radius: 11px; padding: 12px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .86rem; font-weight: 700;
+      letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 24px var(--accent-dim);
+      transition: background .22s, box-shadow .22s, transform .18s;
+    }
+    .btn-modal-primary:hover { background: var(--accent-lt); box-shadow: 0 6px 36px var(--accent-dim); transform: translateY(-1px); }
+    .btn-modal-primary svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+    .btn-modal-cancel {
+      display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px;
+      background: var(--bg-filter); border: 1px solid var(--border); border-radius: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .86rem; font-weight: 600;
+      letter-spacing: .02em; color: var(--text-2); cursor: pointer;
+      transition: background .22s, border-color .22s, color .22s;
+    }
+    .btn-modal-cancel:hover { background: var(--bg-card); border-color: var(--border-act); color: var(--text-1); }
+
+    /* ================================================================
+       ABOUT — text only, no stat boxes
+    ================================================================ */
+    .about {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-glass); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background var(--t), border-color var(--t);
+    }
+    .about-inner {
+      max-width: 860px; margin: 0 auto; padding: 88px 36px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+    }
+    .about-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.55rem, 3vw, 2.28rem);
+      font-weight: 800; line-height: 1.15; letter-spacing: .005em;
+      color: var(--text-1); transition: color var(--t);
+    }
+    .about-body {
+      font-size: 1rem; font-weight: 400; line-height: 1.90; letter-spacing: .012em;
+      color: var(--text-2); max-width: 680px; transition: color var(--t);
+    }
+    .about-body-sec {
+      font-size: .925rem; font-weight: 400; line-height: 1.84; letter-spacing: .012em;
+      color: var(--text-3); max-width: 640px; transition: color var(--t);
+    }
+
+    /* ================================================================
+       CONTACT
+    ================================================================ */
+    .contact {
+      max-width: 1300px; margin: 0 auto; padding: 76px 36px 104px; scroll-margin-top: 76px;
+    }
+    .contact-card {
+      background: var(--bg-card); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: 24px; padding: 56px 48px; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 52px; align-items: start;
+      transition: background var(--t), border-color var(--t);
+    }
+    .contact-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.88rem);
+      font-weight: 800; line-height: 1.18; letter-spacing: .005em;
+      color: var(--text-1); margin-bottom: 12px; transition: color var(--t);
+    }
+    .contact-sub {
+      font-size: .875rem; font-weight: 400; line-height: 1.82; letter-spacing: .012em;
+      color: var(--text-2); transition: color var(--t);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 13px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-lbl {
+      font-size: .70rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--text-3); transition: color var(--t);
+    }
+    .form-field {
+      background: var(--bg-input); border: 1px solid var(--border-input); border-radius: 10px;
+      padding: 10px 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .855rem;
+      font-weight: 400; line-height: 1.55; letter-spacing: .01em; color: var(--text-1);
+      transition: border-color .22s, background var(--t), color var(--t), box-shadow .22s;
+    }
+    .form-field::placeholder { color: var(--text-3); }
+    .form-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    textarea.form-field { resize: vertical; min-height: 96px; }
+    .btn-send {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; border-radius: 10px; padding: 11px 26px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem; font-weight: 700;
+      letter-spacing: .04em; cursor: pointer; box-shadow: 0 2px 18px var(--accent-glow);
+      transition: background .22s, box-shadow .22s, transform .2s;
+    }
+    .btn-send:hover { background: var(--accent-lt); box-shadow: 0 4px 32px var(--accent-dim); transform: translateY(-2px); }
+    .btn-send svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    .footer {
+      border-top: 1px solid var(--border); background: var(--bg-nav);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: background var(--t), border-color var(--t);
+    }
+    .footer-inner {
+      max-width: 1300px; margin: 0 auto; padding: 26px 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: .98rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--text-1); transition: color var(--t);
+    }
+    .footer-copy {
+      font-size: .77rem; font-weight: 400; line-height: 1.5;
+      color: var(--text-3); transition: color var(--t);
+    }
+
+    /* ================================================================
+       SCROLL REVEAL
+    ================================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .56s ease, transform .56s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 56px; min-height: auto; gap: 44px; }
+      .hero-copy { max-width: 100%; }
+      .about-inner { padding: 64px 24px; }
+      .contact-card { grid-template-columns: 1fr; padding: 36px 24px; gap: 36px; }
+      .nav-inner { padding: 0 20px; }
+      .catalog   { padding: 56px 24px 80px; }
+      .contact   { padding: 56px 24px 80px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .product-grid { grid-template-columns: 1fr; }
+      .modal-card { padding: 30px 22px 26px; }
+      .modal-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <!-- ============================================================
+       MODAL KONFIRMASI PEMBELIAN
+  ============================================================ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseX" aria-label="Tutup">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-label" id="modalLabelText">Konfirmasi Pembelian</div>
+      <h2 class="modal-heading" id="modalHeading">Lanjutkan ke WhatsApp?</h2>
+      <div class="modal-product-box">
+        <div class="modal-product-name"  id="modalProductName">Nama Produk</div>
+        <div class="modal-product-price" id="modalProductPrice">Rp 0</div>
+      </div>
+      <p class="modal-note" id="modalNoteText">
+        Anda akan diarahkan ke WhatsApp untuk menyelesaikan pembelian bersama admin kami.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-modal-primary" id="modalBtnChat">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.132.559 4.13 1.535 5.865L.057 23.386a.5.5 0 0 0 .619.598l5.7-1.498A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.231-1.383l-.374-.216-3.882 1.02 1.032-3.769-.234-.386A9.94 9.94 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          <span id="modalBtnChatText">Chat Admin</span>
+        </button>
+        <button class="btn-modal-cancel" id="modalBtnCancel">
+          <span id="modalBtnCancelText">Batal</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE
+  ============================================================ -->
+  <div class="page">
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="top">
+      <div class="nav-inner">
+        <a href="#top" class="nav-logo">AVEST<span class="logo-pip" aria-hidden="true"></span></a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#top"      id="navHome">Beranda</a>
+          <a href="#products" id="navProducts">Produk</a>
+          <a href="#about"    id="navAbout">Tentang</a>
+          <a href="#contact"  id="navContact">Kontak</a>
+        </nav>
+        <div class="nav-controls">
+          <button class="nav-pill" id="btnLang"  aria-label="Ganti bahasa"><span id="langLabel">EN</span></button>
+          <button class="nav-pill" id="btnTheme" aria-label="Ganti tema">
+            <div class="pill-pip" aria-hidden="true"></div>
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-pip" aria-hidden="true"></div>
+          <span id="heroEyebrow">Produk Digital Terpilih</span>
+        </div>
+
+        <!-- Hero title: 100% static plain HTML. No JS touches these elements. -->
+        <h1 class="hero-title">
+          <span class="tl1">Avest</span>
+          <em class="tl2">Digital Asset</em>
+        </h1>
+
+        <p class="hero-desc" id="heroDesc">
+          Destinasi produk digital berkualitas tinggi untuk kreator, developer, dan profesional yang tidak kompromi soal kualitas.
+        </p>
+        <a href="#products" class="hero-cta">
+          <span id="heroCtaText">Jelajahi Katalog</span>
+          <div class="cta-arrow" aria-hidden="true">&#8594;</div>
+        </a>
+      </div>
+
+      <div class="hero-visual reveal" style="transition-delay:.14s" aria-hidden="true">
+        <div class="hero-frame">
+          <div class="frame-ph">
+            <div class="frame-ph-box">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M12 17v4"/></svg>
+            </div>
+            <span class="frame-ph-lbl">Image Placeholder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CATALOG -->
+    <section class="catalog" id="products">
+      <div class="catalog-toprow reveal">
+        <div>
+          <div class="section-label"  id="catalogEyebrow">Koleksi Kami</div>
+          <h2 class="section-heading" id="catalogHeading">Katalog Produk</h2>
+        </div>
+        <div class="catalog-count" id="catalogCount" aria-live="polite">0 Produk</div>
+      </div>
+      <div class="catalog-controls reveal" style="transition-delay:.08s">
+        <div class="search-wrap">
+          <div class="search-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <input class="search-input" type="search" id="searchInput"
+                 autocomplete="off" spellcheck="false" aria-label="Cari produk" />
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori"></div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-inner reveal">
+        <div class="section-label" id="aboutEyebrow">Tentang Kami</div>
+        <h2 class="about-title"    id="aboutTitle">Dibangun untuk Ekosistem Digital</h2>
+        <p class="about-body"      id="aboutBody">
+          AVEST lahir dari prinsip bahwa aset digital seharusnya lebih dari sekadar fungsional. Setiap produk yang tersedia telah melewati proses kurasi ketat sebelum dipublikasikan, memastikan standar kualitas yang konsisten bagi para profesional, developer, dan kreator.
+        </p>
+        <p class="about-body-sec"  id="aboutBodySec">
+          Kami berkomitmen untuk menyediakan solusi digital yang relevan, terpercaya, dan terus berkembang sesuai dengan kebutuhan industri modern.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-card reveal">
+        <div>
+          <div class="section-label" id="contactEyebrow">Hubungi Kami</div>
+          <h2 class="contact-title"  id="contactTitle">Sampaikan Kebutuhan Anda</h2>
+          <p class="contact-sub"     id="contactSub">
+            Ada pertanyaan tentang produk atau ingin memesan secara khusus? Tim kami merespons dalam 24 jam.
+          </p>
+        </div>
+
+        <!--
+          onsubmit memanggil sendInquiry(event).
+          Murni untuk inquiry/pertanyaan — bukan checkout produk.
+        -->
+        <form class="contact-form" id="contactForm" onsubmit="sendInquiry(event)" novalidate>
+          <div class="form-group">
+            <label class="form-lbl" for="cName"  id="lblName">Nama</label>
+            <input class="form-field" type="text"  id="cName"  name="name"  autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-lbl" for="cEmail" id="lblEmail">Email</label>
+            <input class="form-field" type="email" id="cEmail" name="email" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-lbl" for="cMsg"   id="lblMsg">Pesan</label>
+            <textarea class="form-field" id="cMsg" name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn-send">
+            <span id="sendBtnText">Kirim Pesan</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">AVEST</div>
+        <div class="footer-copy" id="footerCopy">Seluruh hak dilindungi. AVEST Digital Asset.</div>
+      </div>
+    </footer>
+
+  </div><!-- /page -->
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       — No scramble engine, no glitch intervals.
+       — Only: theme, language, filter, search, catalog render,
+         modal, contact form, scroll reveal.
+  ============================================================ -->
+  <script>
+    "use strict";
+
+    /* ============================================================
+       ADMIN CONFIG
+    ============================================================ */
+    const categories = ["APK Android","Source Code","AI Script","E-Course","Lainnya"];
+    const productData = [
+  {
+    title: "Jurnal Trade",
+    category: "APK Android",
+    price: "25.000",
+    image: "https://files.catbox.moe/1b59yn.jpg", // Tampil kalau video kosong
+    video: "https://files.catbox.moe/5t3ea9.mp4",  // MASUKIN LINK VIDEO MP4 DI SINI (KALAU ADA)
+    desc: "Aplikasi pencatatan trading profesional untuk Android. Catat, analisa, dan evaluasi semua posisi trading secara otomatis. Dilengkapi welcome screen eksklusif 'Selamat datang trader'.",
+    specs: [
+      "Auto Kalkulasi Profit/Loss",
+      "Chart Analytics Offline",
+      "Android APK Ready",
+      "Sekali Bayar"
+    ]
+  }
+];
+
+
+    // GANTI NOMOR WA DISINI
+    const WA_NUMBER = "6287758379290";
+
+    /* ============================================================
+       i18n
+    ============================================================ */
+    const copy = {
+      id: {
+        navHome:"Beranda", navProducts:"Produk", navAbout:"Tentang", navContact:"Kontak",
+        langSwitch:"EN", themeDark:"Light", themeLight:"Dark",
+        heroEyebrow:"Produk Digital Terpilih",
+        heroDesc:"Destinasi produk digital berkualitas tinggi untuk kreator, developer, dan profesional yang tidak kompromi soal kualitas.",
+        heroCta:"Jelajahi Katalog",
+        catEyebrow:"Koleksi Kami", catHeading:"Katalog Produk",
+        searchPh:"Cari produk...", filterAll:"Semua", countUnit:"Produk", orderBtn:"Pesan Sekarang",
+        emptyMsg:"Katalog belum tersedia. Sedang dalam perbaikan sistem.",
+        aboutEyebrow:"Tentang Kami", aboutTitle:"Dibangun untuk Ekosistem Digital",
+        aboutBody:"AVEST lahir dari prinsip bahwa aset digital seharusnya lebih dari sekadar fungsional. Setiap produk yang tersedia telah melewati proses kurasi ketat sebelum dipublikasikan, memastikan standar kualitas yang konsisten bagi para profesional, developer, dan kreator.",
+        aboutBodySec:"Kami berkomitmen untuk menyediakan solusi digital yang relevan, terpercaya, dan terus berkembang sesuai dengan kebutuhan industri modern.",
+        contactEyebrow:"Hubungi Kami", contactTitle:"Sampaikan Kebutuhan Anda",
+        contactSub:"Ada pertanyaan tentang produk atau ingin memesan secara khusus? Tim kami merespons dalam 24 jam.",
+        lblName:"Nama", lblEmail:"Email", lblMsg:"Pesan", sendBtn:"Kirim Pesan",
+        footerCopy:"Seluruh hak dilindungi. AVEST Digital Asset.",
+        modalLabel:"Konfirmasi Pembelian", modalHeading:"Lanjutkan ke WhatsApp?",
+        modalNote:"Anda akan diarahkan ke WhatsApp untuk menyelesaikan pembelian bersama admin kami.",
+        modalChat:"Chat Admin", modalCancel:"Batal",
+      },
+      en: {
+        navHome:"Home", navProducts:"Products", navAbout:"About", navContact:"Contact",
+        langSwitch:"ID", themeDark:"Light", themeLight:"Dark",
+        heroEyebrow:"Curated Digital Products",
+        heroDesc:"Your destination for premium-grade digital products — for creators, developers, and professionals who refuse to compromise.",
+        heroCta:"Explore Catalog",
+        catEyebrow:"Our Collection", catHeading:"Product Catalog",
+        searchPh:"Search products...", filterAll:"All", countUnit:"Products", orderBtn:"Order Now",
+        emptyMsg:"Catalog not yet available. System maintenance in progress.",
+        aboutEyebrow:"About Us", aboutTitle:"Built for the Digital Ecosystem",
+        aboutBody:"AVEST was founded on the principle that digital assets should be more than just functional. Every available product has passed a strict curation process before being published, ensuring consistent quality standards for professionals, developers, and creators.",
+        aboutBodySec:"We are committed to delivering digital solutions that are relevant, reliable, and continuously evolving to meet the demands of the modern industry.",
+        contactEyebrow:"Get In Touch", contactTitle:"Tell Us What You Need",
+        contactSub:"Have a question or want a custom order? Our team responds within 24 hours.",
+        lblName:"Name", lblEmail:"Email", lblMsg:"Message", sendBtn:"Send Message",
+        footerCopy:"All rights reserved. AVEST Digital Asset.",
+        modalLabel:"Purchase Confirmation", modalHeading:"Continue to WhatsApp?",
+        modalNote:"You will be redirected to WhatsApp to complete your purchase with our admin.",
+        modalChat:"Chat Admin", modalCancel:"Cancel",
+      }
+    };
+
+    /* ============================================================
+       STATE
+    ============================================================ */
+    let lang           = "id";
+    let theme          = "dark";
+    let activeFilter   = "all";
+    let searchQuery    = "";
+    let pendingProduct = null;
+
+    const g = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    /* ============================================================
+       THEME
+    ============================================================ */
+    function applyTheme(t) {
+      theme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      g("themeLabel").textContent = t === "dark" ? copy[lang].themeDark : copy[lang].themeLight;
+      localStorage.setItem("avest_theme", t);
+    }
+    g("btnTheme").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+
+    /* ============================================================
+       LANGUAGE
+    ============================================================ */
+    function applyLang(l) {
+      lang = l;
+      const c = copy[l];
+      g("navHome").textContent          = c.navHome;
+      g("navProducts").textContent      = c.navProducts;
+      g("navAbout").textContent         = c.navAbout;
+      g("navContact").textContent       = c.navContact;
+      g("langLabel").textContent        = c.langSwitch;
+      g("themeLabel").textContent       = theme === "dark" ? c.themeDark : c.themeLight;
+      g("heroEyebrow").textContent      = c.heroEyebrow;
+      g("heroDesc").textContent         = c.heroDesc;
+      g("heroCtaText").textContent      = c.heroCta;
+      g("catalogEyebrow").textContent   = c.catEyebrow;
+      g("catalogHeading").textContent   = c.catHeading;
+      g("searchInput").placeholder      = c.searchPh;
+      g("aboutEyebrow").textContent     = c.aboutEyebrow;
+      g("aboutTitle").textContent       = c.aboutTitle;
+      g("aboutBody").textContent        = c.aboutBody;
+      g("aboutBodySec").textContent     = c.aboutBodySec;
+      g("contactEyebrow").textContent   = c.contactEyebrow;
+      g("contactTitle").textContent     = c.contactTitle;
+      g("contactSub").textContent       = c.contactSub;
+      g("lblName").textContent          = c.lblName;
+      g("lblEmail").textContent         = c.lblEmail;
+      g("lblMsg").textContent           = c.lblMsg;
+      g("sendBtnText").textContent      = c.sendBtn;
+      g("footerCopy").textContent       = c.footerCopy;
+      g("modalLabelText").textContent   = c.modalLabel;
+      g("modalHeading").textContent     = c.modalHeading;
+      g("modalNoteText").textContent    = c.modalNote;
+      g("modalBtnChatText").textContent   = c.modalChat;
+      g("modalBtnCancelText").textContent = c.modalCancel;
+      buildFilterBar();
+      renderCatalog();
+      localStorage.setItem("avest_lang", l);
+    }
+    g("btnLang").addEventListener("click", () => applyLang(lang === "id" ? "en" : "id"));
+
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
+    function buildFilterBar() {
+      const bar = g("filterBar");
+      bar.innerHTML = "";
+      bar.appendChild(mkFilterBtn("all", copy[lang].filterAll));
+      categories.forEach(cat => bar.appendChild(mkFilterBtn(cat, cat)));
+    }
+    function mkFilterBtn(value, label) {
+      const btn = document.createElement("button");
+      btn.className   = "filter-btn" + (activeFilter === value ? " active" : "");
+      btn.textContent = label;
+      btn.setAttribute("data-filter", value);
+      btn.addEventListener("click", e => {
+        activeFilter = e.currentTarget.getAttribute("data-filter");
+        buildFilterBar();
+        renderCatalog();
+      });
+      return btn;
+    }
+
+    /* ============================================================
+       SEARCH
+    ============================================================ */
+    g("searchInput").addEventListener("input", function () {
+      searchQuery = this.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    /* ============================================================
+       CATALOG RENDER
+    ============================================================ */
+    function getFiltered() {
+      return productData.filter(p => {
+        const mCat  = activeFilter === "all" || p.category === activeFilter;
+        const mSrch = !searchQuery ||
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.desc.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return mCat && mSrch;
+      });
+    }
+
+    function renderCatalog() {
+      const grid  = g("productGrid");
+      const count = g("catalogCount");
+      const c     = copy[lang];
+      const items = getFiltered();
+      grid.innerHTML = "";
+      count.textContent = items.length + " " + c.countUnit;
+      if (items.length === 0) {
+        const el = document.createElement("div");
+        el.className = "empty-state";
+        el.innerHTML =
+          '<div class="empty-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>' +
+          '<p class="empty-text">' + esc(c.emptyMsg) + '</p>';
+        grid.appendChild(el);
+        return;
+      }
+      items.forEach(p => grid.appendChild(buildCard(p)));
+      requestAnimationFrame(() => {
+        grid.querySelectorAll(".product-card").forEach((card, idx) => {
+          setTimeout(() => card.classList.add("visible"), idx * 55);
+        });
+        observeReveal();
+      });
+    }
+
+    function buildCard(p) {
+      const c    = copy[lang];
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      /* ── SECTION 1: Header — logo (image) left, title+category right ── */
+      const logoHTML = p.image
+        ? '<img class="card-logo" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />'
+        : '<div class="card-logo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 9h18M9 21h6M12 17v4"/></svg></div>';
+
+      const headerHTML =
+        '<div class="card-header">' +
+          logoHTML +
+          '<div class="card-meta">' +
+            '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+            '<span class="card-cat">' + esc(p.category) + '</span>' +
+          '</div>' +
+        '</div>';
+
+      /* ── SECTION 2: Media — video only; omit entirely if no video ── */
+      let mediaHTML = "";
+      if (p.video) {
+        const videoBadge =
+          '<div class="vid-badge" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" opacity=".25"/><path d="M10 8.5l6 3.5-6 3.5V8.5z"/></svg>' +
+            '<span class="vid-badge-lbl">Video</span>' +
+          '</div>';
+        mediaHTML =
+          '<div class="card-media">' +
+            '<video autoplay loop muted playsinline preload="metadata" aria-hidden="true">' +
+              '<source src="' + esc(p.video) + '">' +
+            '</video>' +
+            videoBadge +
+          '</div>';
+      }
+
+      /* ── SECTION 3: Body — desc, specs, price, order button ── */
+      let specsHTML = "";
+      if (p.specs && p.specs.length) {
+        specsHTML = '<div class="card-specs">';
+        p.specs.forEach(s => {
+          specsHTML += '<div class="spec-row"><div class="spec-dot" aria-hidden="true"></div><span class="spec-text">' + esc(s) + '</span></div>';
+        });
+        specsHTML += '</div>';
+      }
+
+      const bodyHTML =
+        '<div class="card-body">' +
+          '<p class="card-desc">' + esc(p.desc) + '</p>' +
+          specsHTML +
+          '<div class="card-divider"></div>' +
+          '<div class="card-footer">' +
+            '<div class="card-price">' + esc(p.price) + '</div>' +
+            '<button class="btn-order" type="button">' + c.orderBtn + '</button>' +
+          '</div>' +
+        '</div>';
+
+      card.innerHTML = headerHTML + mediaHTML + bodyHTML;
+
+      /* ── Events: header click + order button both open modal ── */
+      card.querySelector(".card-header").addEventListener("click",   () => openModal(p));
+      card.querySelector(".card-header").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openModal(p); });
+      card.querySelector(".btn-order").addEventListener("click", () => openModal(p));
+      return card;
+    }
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    function openModal(product) {
+      pendingProduct = product;
+      g("modalProductName").textContent  = product.title;
+      g("modalProductPrice").textContent = product.price;
+      g("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => g("modalBtnChat").focus(), 50);
+    }
+    function closeModal() {
+      g("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+      pendingProduct = null;
+    }
+    g("modalBtnChat").addEventListener("click", () => {
+      if (!pendingProduct) return;
+      const p   = pendingProduct;
+      const msg = lang === "id"
+        ? "Halo AVEST, saya ingin membeli produk:\n*" + p.title + "*\nHarga: " + p.price + "\n\nMohon informasi cara pembayarannya."
+        : "Hello AVEST, I would like to purchase:\n*" + p.title + "*\nPrice: " + p.price + "\n\nPlease let me know the payment process.";
+      closeModal();
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+    g("modalBtnCancel").addEventListener("click", closeModal);
+    g("modalCloseX").addEventListener("click",    closeModal);
+    g("modalBackdrop").addEventListener("click", e => { if (e.target === g("modalBackdrop")) closeModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && g("modalBackdrop").classList.contains("open")) closeModal();
+    });
+
+    /* ============================================================
+       FORM KONTAK — sendInquiry
+       Dipanggil via onsubmit="sendInquiry(event)" pada <form>.
+       Hanya untuk inquiry, terpisah dari checkout produk.
+    ============================================================ */
+    function sendInquiry(event) {
+      // Cegah reload halaman
+      event.preventDefault();
+      const name  = g("cName").value.trim();
+      const email = g("cEmail").value.trim();
+      const msg   = g("cMsg").value.trim();
+      if (!msg) { g("cMsg").focus(); return; }
+
+      // GANTI NOMOR WA DISINI
+      const waNumber = WA_NUMBER;
+      const text = lang === "id"
+        ? "Halo AVEST,\n\nNama : " + (name || "-") + "\nEmail: " + (email || "-") + "\n\nPesan:\n" + msg
+        : "Hello AVEST,\n\nName : " + (name || "-") + "\nEmail: " + (email || "-") + "\n\nMessage:\n" + msg;
+      window.location.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    function observeReveal() {
+      const targets = document.querySelectorAll(".reveal:not(.visible)");
+      if (!("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("visible")); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
+        });
+      }, { threshold: .10, rootMargin: "0px 0px -32px 0px" });
+      targets.forEach(el => io.observe(el));
+    }
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    (function init() {
+      const savedTheme = localStorage.getItem("avest_theme") || "dark";
+      const savedLang  = localStorage.getItem("avest_lang")  || "id";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      theme = savedTheme;
+      applyLang(savedLang);
+      observeReveal();
+    })();
+  </script>
+</body>
+</html>
